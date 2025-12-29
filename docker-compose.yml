@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: loft-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_DB_URL=mongodb://mongo:27017
+      - MONGO_DB_NAME=loft_db
+      - ALLOWED_ORIGINS=http://localhost:3000
+    depends_on:
+      - mongo
+    volumes:
+      - faiss_indexes:/app/ml/indexes
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: loft-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_BACKEND_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: always
+
+  mongo:
+    image: mongo:latest
+    container_name: loft-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
+  faiss_indexes:

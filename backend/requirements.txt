@@ -1,0 +1,19 @@
+fastapi
+uvicorn
+python-dotenv
+motor
+pymongo
+numpy
+scikit-learn
+sentence-transformers
+torch
+transformers
+pillow
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
+websockets
+aiofiles
+faiss-cpu
+# deepface
+# opencv-python-headless
